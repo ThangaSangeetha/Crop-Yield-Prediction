@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Crop Yield Prediction</title>
+
+<style>
+
+body{
+background:#f4f4f4;
+font-family:Arial;
+}
+
+.container{
+
+width:500px;
+margin:auto;
+margin-top:40px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+
+}
+
+input{
+
+width:100%;
+padding:10px;
+margin:10px 0;
+
+}
+
+button{
+
+width:100%;
+padding:12px;
+background:green;
+color:white;
+font-size:18px;
+border:none;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:darkgreen;
+
+}
+
+h2{
+
+text-align:center;
+color:green;
+
+}
+
+h3{
+
+text-align:center;
+color:blue;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Crop Yield Prediction</h2>
+
+<form action="/predict" method="POST">
+
+<input type="text" name="Area" placeholder="Area (Example: India)" required>
+
+<input type="text" name="Item" placeholder="Crop (Example: Rice)" required>
+
+<input type="number" name="Year" placeholder="Year" required>
+
+<input type="number" step="any" name="Rainfall" placeholder="Average Rainfall" required>
+
+<input type="number" step="any" name="Pesticides" placeholder="Pesticides Tonnes" required>
+
+<input type="number" step="any" name="Temperature" placeholder="Average Temperature" required>
+
+<button type="submit">Predict Yield</button>
+
+</form>
+
+<br>
+
+<h3>{{ prediction_text }}</h3>
+
+</div>
+
+</body>
+
+</html>
